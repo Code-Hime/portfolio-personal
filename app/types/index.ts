@@ -8,6 +8,14 @@ export interface Project {
   roleText: string
 }
 
+/** A Figma design shown on the Portfolio page as a click-to-load embed. */
+export interface Design {
+  title: string
+  embedUrl: string
+  /** Optional screenshot in public/ shown before the embed loads. */
+  previewImage?: string
+}
+
 export interface Interest {
   prependIcon: string
   label: string

@@ -21,7 +21,8 @@ import {
   faDiceD20,
   faAt,
   faThumbTack,
-  faCode
+  faCode,
+  faPlay
 } from '@fortawesome/free-solid-svg-icons'
 
 import { faStar as faStarRegular } from '@fortawesome/free-regular-svg-icons'
@@ -65,6 +66,7 @@ library.add(
   faDiscord,
   faSteam,
   faCode,
+  faPlay,
   faVuejs,
   faJs,
   faHtml5,

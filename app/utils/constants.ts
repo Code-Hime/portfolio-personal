@@ -1,4 +1,4 @@
-import type { DetailItem, Interest, NavLink, Profile, Project } from '~/types'
+import type { DetailItem, Design, Interest, NavLink, Profile, Project } from '~/types'
 
 export const PROFILE: Profile = {
   name: 'Lauren Doss',
@@ -13,7 +13,7 @@ export const PROFILE: Profile = {
 
 export const SOCIAL_LINKS = {
   github: 'https://github.com/Code-Hime',
-  linkedin: 'https://www.linkedin.com/in/lauren-grills-76484893/',
+  linkedin: 'https://www.linkedin.com/in/lauren-grills-doss',
   figma: 'https://www.figma.com/@himecchi',
   twitter: 'https://twitter.com/code_hime',
   discord: 'https://discordapp.com/users/himecchi',
@@ -45,12 +45,31 @@ export const CURRENTLY: readonly DetailItem[] = [
 export const ABOUT_DESCRIPTORS = ['a Creative', 'a Thoughtful', 'an Adaptable', 'a Passionate'] as const
 export const ABOUT_ROLES = ['Developer', 'Designer', 'Problem Solver', 'Puzzle Master', 'Lvl 100 Mob Boss'] as const
 
-export const DESIGN_EMBEDS: readonly string[] = [
-  'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F1PKTNtvVZ7BgIBSSqB74II%2FOverlayPrototyping%3Ftype%3Ddesign%26scaling%3Dscale-down%26page-id%3D0%253A1%26starting-point-node-id%3D2%253A32%26node-id%3D2-32%26mode%3Ddesign',
-  'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fvg9C4VDXa1wcaV7cxWeAM8%2FAtoZGeriCare%3Fnode-id%3D1-2%26starting-point-node-id%3D1%253A2%26mode%3Ddesign',
-  'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F2LJ08mcJOdrUsmxx0t7LE9%2FThemeSwitching%3Ftype%3Ddesign%26node-id%3D2-25%26scaling%3Dcontain%26page-id%3D0%253A1%26starting-point-node-id%3D2%253A25%26mode%3Ddesign',
-  'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FQVyY2eTlVpQKcG5GYgw4RN%2FProgressive-Design%3Ftype%3Ddesign%26node-id%3D5-2177%26scaling%3Dmin-zoom%26page-id%3D3%253A364%26starting-point-node-id%3D5%253A2177%26mode%3Ddesign',
-  'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FJ3wSo6cWxY7odwkjQMb7hY%2FDesign-System%3Ftype%3Ddesign%26node-id%3D0%253A1%26mode%3Ddesign%26t%3DAvyM7HDKXiPNqHaV-1',
+// Figma designs on the Portfolio page. Each shows a preview card and only loads
+// the (slow) live Figma embed when clicked. previewImage is a screenshot in
+// public/designs/ (these came from Figma's public file thumbnails); leave it out
+// to show a placeholder card instead.
+export const DESIGNS: readonly Design[] = [
+  {
+    title: 'DevForge Prototype',
+    embedUrl: 'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F1PKTNtvVZ7BgIBSSqB74II%2FOverlayPrototyping%3Ftype%3Ddesign%26scaling%3Dscale-down%26page-id%3D0%253A1%26starting-point-node-id%3D2%253A32%26node-id%3D2-32%26mode%3Ddesign',
+    previewImage: '/designs/devforge-prototype.png',
+  },
+  {
+    title: 'A to Z GeriCare',
+    embedUrl: 'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fvg9C4VDXa1wcaV7cxWeAM8%2FAtoZGeriCare%3Fnode-id%3D1-2%26starting-point-node-id%3D1%253A2%26mode%3Ddesign',
+    previewImage: '/designs/a-to-z-gericare.png',
+  },
+  {
+    title: 'Theme Switching',
+    embedUrl: 'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F2LJ08mcJOdrUsmxx0t7LE9%2FThemeSwitching%3Ftype%3Ddesign%26node-id%3D2-25%26scaling%3Dcontain%26page-id%3D0%253A1%26starting-point-node-id%3D2%253A25%26mode%3Ddesign',
+    previewImage: '/designs/theme-switching.png',
+  },
+  {
+    title: 'Progressive Design',
+    embedUrl: 'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FQVyY2eTlVpQKcG5GYgw4RN%2FProgressive-Design%3Ftype%3Ddesign%26node-id%3D5-2177%26scaling%3Dmin-zoom%26page-id%3D3%253A364%26starting-point-node-id%3D5%253A2177%26mode%3Ddesign',
+    previewImage: '/designs/progressive-design.png',
+  },
 ]
 
 export const PROJECTS: readonly Project[] = [

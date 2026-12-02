@@ -37,9 +37,13 @@ function updateCurrentSelection(type: string) {
         />
       </div>
       <div v-if="currentSelection === 'design'" class="design-work work-container">
-        <div v-for="src in DESIGN_EMBEDS" :key="src" class="design-item">
-          <iframe :src="src" allowfullscreen></iframe>
-        </div>
+        <DesignEmbed
+          v-for="design in DESIGNS"
+          :key="design.title"
+          :title="design.title"
+          :embed-url="design.embedUrl"
+          :preview-image="design.previewImage"
+        />
       </div>
     </div>
     <div class="portfolio-footer footer">
@@ -75,6 +79,35 @@ function updateCurrentSelection(type: string) {
   font-size: 1.4rem;
   flex-basis: 200px;
   flex-grow: 2;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.25s;
+}
+
+/* Same hover as the design cards' "View prototype" pill: lift up-left 2px and
+   grow the drop shadow by 2px (instead of the default shadow-off "press"). */
+.work-btn:hover,
+.work-btn:focus-visible {
+  transform: translate(-2px, -2px);
+}
+
+.work-btn.accent-btn:hover,
+.work-btn.accent-btn:focus-visible {
+  box-shadow: 6px 6px var(--neutral-shade);
+}
+
+.work-btn:not(.accent-btn):hover,
+.work-btn:not(.accent-btn):focus-visible {
+  box-shadow: 6px 6px var(--accent-shade);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-btn {
+    transition: none;
+  }
+
+  .work-btn:hover,
+  .work-btn:focus-visible {
+    transform: none;
+  }
 }
 
 .work-btn-grp {
@@ -93,29 +126,11 @@ function updateCurrentSelection(type: string) {
   gap: 1rem;
 }
 
+/* Click-to-load design cards: two columns when there's room, otherwise one. */
 .design-work {
-  display: flex;
-  flex-flow: row wrap;
-  gap: 1rem;
-  flex-basis: 80%;
-  justify-content: center;
-  align-items: center;
-  margin-top: 2rem;
-}
-
-.design-item {
-  justify-self: center;
-  align-self: center;
-  flex-grow: 1;
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  height: 100%;
-}
-
-.design-item iframe {
-  border: 2px solid var(--primary-shade-dark);
-  border-radius: 8px;
-  width: 100%;
-  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
 }
 </style>
