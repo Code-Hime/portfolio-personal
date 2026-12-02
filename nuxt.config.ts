@@ -5,7 +5,6 @@ export default defineNuxtConfig({
 
   // Modules
   modules: [
-    '@pinia/nuxt',
     '@nuxtjs/google-fonts',
     '@vueuse/nuxt',
     '@nuxt/image',
@@ -70,13 +69,5 @@ export default defineNuxtConfig({
         'vue-writer',
       ]
     }
-  },
-
-  // Runtime config
-  runtimeConfig: {
-    public: {
-      appName: 'Lauren Doss Portfolio',
-      appVersion: '1.0.0',
-    },
   },
 })

@@ -6,7 +6,6 @@ Personal portfolio site built with [Nuxt 4](https://nuxt.com/).
 
 - **[Nuxt 4](https://nuxt.com/)** — Vue meta-framework (SSR, file-based routing, auto-imports)
 - **[Vue 3](https://vuejs.org/)** with `<script setup>` + TypeScript
-- **[Pinia](https://pinia.vuejs.org/)** — state management
 - **[VueUse](https://vueuse.org/)** — composition utilities
 - **[@nuxt/image](https://image.nuxt.com/)** — image optimization
 - **[@nuxtjs/google-fonts](https://google-fonts.nuxtjs.org/)** — font loading

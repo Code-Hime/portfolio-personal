@@ -18,7 +18,8 @@ describe('Card', () => {
     expect(wrapper.get('.desc-text').text()).toBe('A custom neon sign designer.')
 
     const img = wrapper.get('img')
-    expect(img.attributes('src')).toBe('/neon.png')
+    // NuxtImg routes through the image provider (/_ipx/...), so only check the source file
+    expect(img.attributes('src')).toContain('/neon.png')
     expect(img.attributes('alt')).toBe('Neon sign preview')
   })
 

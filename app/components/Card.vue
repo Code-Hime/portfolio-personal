@@ -20,7 +20,7 @@ withDefaults(defineProps<Partial<Project>>(), {
       <p>{{ roleText }}</p>
     </div>
     <div class="thumb-img">
-      <img :alt="imageAltText" :src="imageUrl" />
+      <NuxtImg :alt="imageAltText" :src="imageUrl" format="webp" loading="lazy" />
     </div>
     <div class="desc-text">
       <p>{{ descText }}</p>

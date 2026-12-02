@@ -12,30 +12,28 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.5.1",
-    "@fortawesome/free-brands-svg-icons": "^6.5.1",
-    "@fortawesome/free-regular-svg-icons": "^6.5.1",
-    "@fortawesome/free-solid-svg-icons": "^6.5.1",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-regular-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/vue-fontawesome": "^3.3.3",
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/google-fonts": "^3.2.0",
-    "@pinia/nuxt": "^0.11.3",
-    "@vueuse/nuxt": "^14.4.0",
+    "@vueuse/nuxt": "^15.1.0",
     "nuxt": "^4.7.1",
-    "pinia": "^3.0.4",
     "vue": "^3.5.46",
-    "vue-writer": "^1.2.0"
+    "vue-writer": "^2.0.2"
   },
   "devDependencies": {
     "@nuxt/devtools": "^4.3.0",
     "@nuxt/test-utils": "^4.4.0",
     "@types/node": "^24.19.4",
-    "@vitest/ui": "^4.1.12",
+    "@vitest/ui": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
-    "happy-dom": "^20.14.6",
+    "happy-dom": "^21.0.4",
     "sass": "^1.108.2",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.12",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   }
 }
