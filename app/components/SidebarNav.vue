@@ -1,0 +1,54 @@
+<script setup lang="ts">
+
+const { isNavOpen, closeNav } = useNavigation()
+
+const isPanelOpen = computed(() => {
+  return isNavOpen.value
+})
+
+function closeSidebarPanel() {
+  closeNav()
+}
+</script>
+
+<template>
+  <div class="sidebar">
+    <div class="sidebar-backdrop" @click="closeSidebarPanel" v-if="isPanelOpen"></div>
+    <transition name="slide">
+      <div v-if="isPanelOpen" class="sidebar-panel shadow-box">
+        <slot></slot>
+      </div>
+    </transition>
+  </div>
+</template>
+
+<style scoped>
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.2s ease;
+}
+
+.slide-enter,
+.slide-leave-to {
+  transform: translateX(-100%);
+  transition: all 200ms ease-in 0s
+}
+
+.sidebar-panel {
+  overflow-y: auto;
+  background-color: var(--caution-shade);
+  position: fixed;
+  right: 18%;
+  top: 12%;
+  height: 25%;
+  z-index: 999;
+  padding: 1.2rem;
+  width: 70%;
+  max-width: 500px;
+}
+
+.sidebar-backdrop {
+  width: 100lvw;
+  height: 100lvh;
+}
+</style>
