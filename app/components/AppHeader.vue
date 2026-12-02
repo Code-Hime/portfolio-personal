@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const isMobile = useMediaQuery('(max-width: 756px)')
+// Desktop vs. mobile nav is switched with a CSS media query (see styles) rather than
+// useMediaQuery, so the server-rendered HTML is already correct for every screen size.
 const { closeNav } = useNavigation()
 
 function closeSidebarPanel() {
@@ -10,11 +11,13 @@ function closeSidebarPanel() {
 <template>
   <header>
     <nav class="nav-group">
-      <div class="accent-text" :class="{ 'mobile--nav-logo': isMobile }">
+      <div class="accent-text nav-logo">
         <NuxtLink class="logo" to="/about">{{ PROFILE.name }}</NuxtLink>
       </div>
-      <MobileNav v-if="isMobile" class="nav-mobile-toggle" />
-      <NavLinks v-else />
+      <MobileNav class="nav-mobile-toggle" />
+      <div class="nav-desktop-links">
+        <NavLinks />
+      </div>
     </nav>
 
     <SidebarNav>
@@ -49,13 +52,28 @@ function closeSidebarPanel() {
   color: var(--caution-shade);
 }
 
-.mobile--nav-logo {
-  font-size: 1.8rem;
-  align-self: center;
+.nav-desktop-links {
+  display: contents;
 }
 
 .nav-mobile-toggle {
+  display: none;
   margin-left: auto;
+}
+
+@media (max-width: 756px) {
+  .nav-logo {
+    font-size: 1.8rem;
+    align-self: center;
+  }
+
+  .nav-desktop-links {
+    display: none;
+  }
+
+  .nav-mobile-toggle {
+    display: block;
+  }
 }
 
 div.sidebar-panel-nav {

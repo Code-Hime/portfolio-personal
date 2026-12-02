@@ -1,5 +1,10 @@
-import { library } from '@fortawesome/fontawesome-svg-core'
+import { config, library } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+
+// FontAwesome normally injects its CSS from JS at runtime, which only happens in the
+// browser and makes SSR-rendered icons flash huge. The stylesheet is loaded via
+// nuxt.config `css` instead, so turn the runtime injection off.
+config.autoAddCss = false
 
 // Import specific icons
 import {

@@ -12,7 +12,10 @@ export default defineNuxtConfig({
   ],
 
   // CSS
-  css: ['~/assets/css/main.css'],
+  css: [
+    '@fortawesome/fontawesome-svg-core/styles.css',
+    '~/assets/css/main.css',
+  ],
 
   // App configuration
   app: {
@@ -48,6 +51,13 @@ export default defineNuxtConfig({
     typeCheck: true,
   },
 
+  // Bundle vue-fontawesome so it shares one fontawesome-svg-core instance with the
+  // plugin. Otherwise the server loads the CJS copy, the icon library registered in
+  // plugins/fontawesome.ts is empty, and icons are missing from server-rendered HTML.
+  build: {
+    transpile: ['@fortawesome/vue-fontawesome'],
+  },
+
   // Vite configuration
   vite: {
     optimizeDeps: {
@@ -57,8 +67,6 @@ export default defineNuxtConfig({
         '@fortawesome/free-regular-svg-icons',
         '@fortawesome/free-solid-svg-icons',
         '@fortawesome/vue-fontawesome',
-        '@vue/devtools-core',
-        '@vue/devtools-kit',
         'vue-writer',
       ]
     }
