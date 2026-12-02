@@ -2,7 +2,6 @@
 withDefaults(defineProps<{
   title?: string
   showHeader?: boolean
-  /** 'dark' swaps to the dark surface palette (see --section-* vars below). */
   tone?: 'light' | 'dark'
 }>(), { showHeader: true, tone: 'light' })
 </script>
@@ -57,9 +56,6 @@ withDefaults(defineProps<{
   border-bottom: 2px solid var(--neutral-shade);
 }
 
-/* Fixed padding (not a % of the section height) so every header bar is the
-   same height no matter how tall its section is. Left inset matches the 10px
-   content inset below. */
 .app-section-head-text {
   padding: 10px 10px 12px;
 }
@@ -67,18 +63,15 @@ withDefaults(defineProps<{
 .app-section-content {
   display: flex;
   flex-direction: column;
-  /* Override per section with --app-section-justify (e.g. space-between keeps
-     the edge inset exact and puts any extra height between items instead). */
+  /* Override per section with --app-section-justify */
   justify-content: var(--app-section-justify, space-evenly);
   gap: 8px;
-  /* Same inset on every side, so pills/tiles sit evenly inside the section. */
   padding: 10px;
   height: 100%;
   overflow: hidden;
   background-color: var(--section-bg);
   border-bottom-left-radius: 6px;
   border-bottom-right-radius: 6px;
-
   width: auto;
 }
 

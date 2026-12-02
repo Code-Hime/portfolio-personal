@@ -96,8 +96,7 @@ const computedColor = computed(() => colors[props.color] || props.color)
   pointer-events: none;
 }
 /* Content boxes are centered on each shape's visual center (the middle of the
-   largest circle that fits inside it), not its bounding box. A heart's mass sits
-   low because of the top notch, so its content is pushed down. */
+   largest circle that fits inside it), not its bounding box. */
 .content-star { inset: 26% 18% 23%; }
 .content-burst { inset: 14%; }
 .content-heart { inset: 30% 20% 20%; }

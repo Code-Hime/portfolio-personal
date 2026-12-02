@@ -7,8 +7,6 @@ useSeoMeta({
 
 const [emailLocal, emailDomain] = PROFILE.email.split('@')
 
-// Shown as labeled tiles in the "Find Me" box. The text labels also give each
-// link an accessible name (they used to be icon-only).
 const FIND_ME_LINKS = [
   { label: 'GitHub', icon: 'fa-brands fa-github', href: SOCIAL_LINKS.github },
   { label: 'LinkedIn', icon: 'fa-brands fa-linkedin', href: SOCIAL_LINKS.linkedin },
@@ -23,7 +21,6 @@ const FIND_ME_LINKS = [
       <div>Contact</div>
     </PageHeader>
 
-    <!-- Same structure as About: a purple panel holding content boxes. -->
     <Panel class="contact-panel">
       <AppSection :show-header="false" tone="dark" class="contact-message">
         <h1 class="message-title">Let's Build Something Awesome Together!</h1>
@@ -57,7 +54,6 @@ const FIND_ME_LINKS = [
 </template>
 
 <style scoped>
-/* Purple panel, matching the About page's .bio-container. */
 .contact-panel {
   box-sizing: border-box;
   width: 100%;
@@ -67,8 +63,6 @@ const FIND_ME_LINKS = [
   background-color: var(--primary-shade);
 }
 
-/* Side by side on wider screens (message a bit wider), stacking once there
-   isn't room for both at their minimum widths. */
 .contact-panel .contact-message {
   flex: 3 1 320px;
 }

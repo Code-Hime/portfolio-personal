@@ -32,9 +32,6 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
-        // Lime </> on dark purple. The SVG is the main icon (sharp at any size);
-        // the .ico (16/32/48px, rendered from the SVG) is a fallback for older
-        // browsers, and the 180px PNG is the iOS home-screen icon.
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32 48x48', href: '/favicon.ico' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
@@ -55,9 +52,7 @@ export default defineNuxtConfig({
     typeCheck: true,
   },
 
-  // Bundle vue-fontawesome so it shares one fontawesome-svg-core instance with the
-  // plugin. Otherwise the server loads the CJS copy, the icon library registered in
-  // plugins/fontawesome.ts is empty, and icons are missing from server-rendered HTML.
+  // Bundle vue-fontawesome so it shares one fontawesome-svg-core instance with the plugin.
   build: {
     transpile: ['@fortawesome/vue-fontawesome'],
   },

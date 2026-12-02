@@ -1,7 +1,4 @@
 <script setup lang="ts">
-// Click-to-load Figma embed. A live Figma embed pulls in Figma's whole viewer
-// and takes many seconds, so we show a lightweight preview card first and only
-// create the iframe when someone asks for it.
 const props = defineProps<{
   title: string
   embedUrl: string

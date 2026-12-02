@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// Desktop vs. mobile nav is switched with a CSS media query (see styles) rather than
-// useMediaQuery, so the server-rendered HTML is already correct for every screen size.
 const { closeNav } = useNavigation()
 
 function closeSidebarPanel() {
@@ -35,8 +33,6 @@ function closeSidebarPanel() {
   gap: 2em;
   font-family: var(--font-thin);
   font-size: 1.4rem;
-  /* Same width as the page content (see main.css), centered, with the logo and
-     last link on its edges so the header lines up with the content below. */
   justify-content: space-between;
   width: var(--content-width);
   max-width: var(--content-max-width);

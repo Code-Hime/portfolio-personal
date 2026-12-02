@@ -82,8 +82,6 @@ function updateCurrentSelection(type: string) {
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.25s;
 }
 
-/* Same hover as the design cards' "View prototype" pill: lift up-left 2px and
-   grow the drop shadow by 2px (instead of the default shadow-off "press"). */
 .work-btn:hover,
 .work-btn:focus-visible {
   transform: translate(-2px, -2px);
@@ -126,7 +124,6 @@ function updateCurrentSelection(type: string) {
   gap: 1rem;
 }
 
-/* Click-to-load design cards: two columns when there's room, otherwise one. */
 .design-work {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));

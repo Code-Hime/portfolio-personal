@@ -45,10 +45,7 @@ export const CURRENTLY: readonly DetailItem[] = [
 export const ABOUT_DESCRIPTORS = ['a Creative', 'a Thoughtful', 'an Adaptable', 'a Passionate'] as const
 export const ABOUT_ROLES = ['Developer', 'Designer', 'Problem Solver', 'Puzzle Master', 'Lvl 100 Mob Boss'] as const
 
-// Figma designs on the Portfolio page. Each shows a preview card and only loads
-// the (slow) live Figma embed when clicked. previewImage is a screenshot in
-// public/designs/ (these came from Figma's public file thumbnails); leave it out
-// to show a placeholder card instead.
+// Figma designs on the Portfolio page. Each shows a preview card and only loads the live Figma embed when clicked.
 export const DESIGNS: readonly Design[] = [
   {
     title: 'DevForge Prototype',

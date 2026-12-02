@@ -103,15 +103,11 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
 <style scoped>
 .about-body {
   /* Sticker size lives here (not on .bio-stickers) so the title spacing below
-     can follow it. Scales smoothly with the viewport (60px on phones up to
-     108px on wide desktop) instead of stepping at breakpoints. */
+     can follow it. */
   --sticker-size: clamp(60px, 8vw, 108px);
   width: 100%;
 }
 
-/* The top corner stickers poke ~18% of their size above the box, so give the
-   title enough room below it that they never touch it (or its 4px shadow):
-   leaves a small ~8px gap at every width. */
 .about-body .about-title {
   margin-bottom: calc(var(--sticker-size) * 0.2 + 10px);
 }
@@ -125,19 +121,14 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   align-content: center;
 }
 
-/* Wider than the global .col (250px) so the square photo matches the height of
-   the Basics section beside it (~275px). */
 .bio-img {
   --portrait-shadow: 4px;
   flex-basis: 275px;
 }
 
 .bio-portrait {
-  /* Block, not inline, so there's no descender gap under the image. */
   display: block;
   box-sizing: border-box;
-  /* Shrink by the shadow offset and reserve that space in the column, so the
-     photo *plus* its shadow ends flush with the Basics section beside it. */
   width: calc(100% - var(--portrait-shadow));
   margin: 0 var(--portrait-shadow) var(--portrait-shadow) 0;
   object-fit: cover;
@@ -152,6 +143,27 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   margin-bottom: 8px;
   height: 98%;
   align-self: stretch;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Same hover as the Portfolio buttons / "View prototype" pill: lift up-left
+   2px and grow the drop shadow by 2px (instead of the default shadow-off
+   "press"). The link wraps the button, so its keyboard focus counts too. */
+.resume-btn:hover,
+.bio-cta a:focus-visible .resume-btn {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px var(--neutral-shade);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-btn {
+    transition: none;
+  }
+
+  .resume-btn:hover,
+  .bio-cta a:focus-visible .resume-btn {
+    transform: none;
+  }
 }
 
 .bio-cta {
@@ -167,13 +179,6 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   }
 }
 
-/* "I'm Lauren" is the only dark box. With a fixed source order no two-tone
-   pattern alternates at every width (a desktop checkerboard puts two dark boxes
-   side by side at tablet widths), so one dark accent box avoids clashes
-   everywhere. Visual order always matches source order (no CSS `order` swaps),
-   so nothing jumps around on resize and reading order is consistent.
-   Desktop: Interests and Currently share the second row (Interests a bit wider
-   so its 2x2 tile labels have room), with the resume bar full-width below. */
 @media (min-width: 1150px) {
   .bio-interests {
     flex: 3 1 0;
@@ -189,12 +194,7 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   position: relative;
 }
 
-/* Overlay covering the panel; stickers are positioned against its edges and
-   hang over them. It ignores the pointer so it never blocks the content below;
-   the stickers themselves opt back in for their hover wiggle. */
 .bio-stickers {
-  /* --sticker-size is set on .about-body. How far stickers hang past the box: further sideways (there's page margin
-     there) than vertically (the page header sits just above the box). */
   --overhang-x: calc(var(--sticker-size) * -0.55);
   --overhang-y: calc(var(--sticker-size) * -0.22);
   position: absolute;
@@ -206,7 +206,6 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
 .accent-sticker {
   position: absolute;
   pointer-events: auto;
-  /* Icons inside are sized in em (2x), so scale them with the sticker. */
   font-size: calc(var(--sticker-size) * 0.17 * var(--icon-scale, 1));
 }
 
@@ -220,10 +219,6 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   right: var(--overhang-x);
 }
 
-/* Side stickers land beside different content as the box height changes per
-   breakpoint, so they hang mostly outside (70%) and only cover the panel's
-   border/padding, never section headings or text.
-   HTML (orange) sits on the right so it isn't beside the orange Figma star. */
 .accent-sticker--html {
   top: 38%;
   right: calc(var(--sticker-size) * -0.7);
@@ -239,12 +234,10 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   left: 12%;
 }
 
-/* Basics rows: exact edge inset, any extra height goes between rows. */
 .bio-basics {
   --app-section-justify: space-between;
 }
 
-/* Currently: a single column of pills; extra height goes between rows. */
 .currently-list {
   flex: 1;
   display: flex;
@@ -253,12 +246,7 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   gap: 8px;
 }
 
-/* Interests: a 2x2 grid of tiles (icons above label) instead of full-width
-   pills, two rows at every width. The wrap fills the section's height so tiles
-   keep the same 10px inset as the sides when the section is stretched to match
-   its neighbor. */
 .interest-wrap {
-  /* Tile content below is sized from this box's width (cqi units). */
   container-type: inline-size;
   flex: 1;
   display: flex;
@@ -287,9 +275,6 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   text-align: center;
 }
 
-/* Icons and labels grow smoothly with the Interests box width (phone sizes up
-   to ~34px icons / 18px labels on wide layouts) rather than jumping at a
-   breakpoint. */
 .interest-icons {
   display: flex;
   gap: clamp(10px, 2.4cqi, 14px);

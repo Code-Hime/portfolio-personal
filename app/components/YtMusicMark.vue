@@ -1,8 +1,7 @@
 <!--
-  YouTube Music mark (FontAwesome has no icon for it). Single-color like the
-  FontAwesome brand icons: a disc with a cut-out ring and play triangle, filled
-  with currentColor. Reuses FontAwesome's svg-inline--fa class so it sizes and
-  aligns exactly like the <font-awesome-icon> icons beside it.
+  YouTube Music mark (FontAwesome has no icon for it). Reuses
+  FontAwesome's svg-inline--fa class so it sizes and aligns exactly
+  like the <font-awesome-icon> icons beside it.
 -->
 <template>
   <svg class="svg-inline--fa" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
