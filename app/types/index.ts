@@ -14,6 +14,12 @@ export interface Interest {
   appendIcon?: string
 }
 
+/** A short label/value pair shown as a pill (e.g. the About "Currently" list). */
+export interface DetailItem {
+  label: string
+  value: string
+}
+
 export interface NavLink {
   to: string
   label: string
@@ -25,6 +31,8 @@ export interface Profile {
   name: string
   title: string
   description: string
+  /** Abbreviated description for tight UI spots (the About "Title" pill). */
+  shortDescription: string
   email: string
   location: string
   pronouns: string

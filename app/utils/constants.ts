@@ -1,9 +1,10 @@
-import type { Interest, NavLink, Profile, Project } from '~/types'
+import type { DetailItem, Interest, NavLink, Profile, Project } from '~/types'
 
 export const PROFILE: Profile = {
   name: 'Lauren Doss',
   title: 'Portfolio',
   description: 'Senior Full Stack Developer',
+  shortDescription: 'Sr. Full Stack Developer',
   email: 'lauren@doss.codes',
   location: 'Dallas, TX',
   pronouns: 'She/Her',
@@ -17,7 +18,7 @@ export const SOCIAL_LINKS = {
   twitter: 'https://twitter.com/code_hime',
   discord: 'https://discordapp.com/users/himecchi',
   steam: 'https://steamcommunity.com/id/pinkrangerhime/',
-  spotify: 'https://open.spotify.com/user/ieatbrainz?si=af0b87f0700849e9',
+  youtubeMusic: 'https://music.youtube.com/@iHeartVinceNoir',
 } as const
 
 export const NAV_LINKS: readonly NavLink[] = [
@@ -31,6 +32,14 @@ export const INTERESTS: readonly Interest[] = [
   { prependIcon: 'fa-solid fa-gamepad', label: 'Virtual & Tabletop Games', appendIcon: 'fa-brands fa-d-and-d' },
   { prependIcon: 'fa-solid fa-book', label: 'Sci-Fi & Fantasy', appendIcon: 'fa-solid fa-hat-wizard' },
   { prependIcon: 'fa-solid fa-pen-ruler', label: 'Drawing & Crafting', appendIcon: 'fa-solid fa-hammer' },
+]
+
+// What I'm up to right now
+export const CURRENTLY: readonly DetailItem[] = [
+  { label: 'Building', value: 'Japanese Learning App' },
+  { label: 'Learning', value: 'Nuxt 4' },
+  { label: 'Playing', value: 'Enshrouded' },
+  { label: 'Reading', value: 'Iain M. Banks\' Consider Phlebas' },
 ]
 
 export const ABOUT_DESCRIPTORS = ['a Creative', 'a Thoughtful', 'an Adaptable', 'a Passionate'] as const

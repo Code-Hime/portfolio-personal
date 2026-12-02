@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
 useSeoMeta({
-  title: 'Portfolio — Lauren Doss',
+  title: `Portfolio | ${PROFILE.name}`,
   description: 'Development and design work by Lauren Doss.',
 })
 

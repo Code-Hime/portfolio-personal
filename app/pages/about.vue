@@ -3,10 +3,10 @@ import type { StickerShape } from '~/types'
 
 definePageMeta({ layout: 'default' })
 useSeoMeta({
-  title: `About — ${PROFILE.name}`,
+  title: `About | ${PROFILE.name}`,
   description: `${PROFILE.description}, and creative problem solver based in ${PROFILE.location}.`,
 })
-const ResumePdf = '/DossLauren_Resume.pdf'
+const ResumePdf = '/DossLauren_Resume2026.pdf'
 
 // Decorative stickers slapped around the bio box. `id` maps to a position class
 // (.accent-sticker--<id>) in the styles below.
@@ -23,7 +23,7 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
 <template>
   <section class="about">
     <div class="about-body">
-      <PageHeader>
+      <PageHeader class="about-title">
         <div>About</div>
       </PageHeader>
       <Panel class="bio-container">
@@ -31,15 +31,15 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
           <NuxtImg src="/portrait.jpg" class="bio-portrait border-sm" :alt="PROFILE.name" />
         </div>
 
-        <AppSection title="Basics">
-          <DetailRow label="Title" :value="PROFILE.description" />
+        <AppSection title="Basics" class="bio-basics">
+          <DetailRow label="Title" :value="PROFILE.shortDescription" />
           <DetailRow label="Located" :value="PROFILE.location" />
           <DetailRow label="Pronouns" :value="PROFILE.pronouns" />
           <DetailRow label="Pup's Name" :value="PROFILE.pet" />
         </AppSection>
 
 
-        <AppSection :show-header="false" class="bio-typing">
+        <AppSection :show-header="false" tone="dark" class="bio-typing">
           <div class="message-text">I'm Lauren </div>
           <ClientOnly>
             <VueWriter :array="[...ABOUT_DESCRIPTORS]" class="typing descriptors" />
@@ -47,13 +47,23 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
           </ClientOnly>
         </AppSection>
 
-        <AppSection title="Interests">
-          <div v-for="item in INTERESTS" :key="item.label" class="interest-item">
-            <div class="interest-pill">
-              <span><font-awesome-icon :icon="item.prependIcon" size="xl" /></span>
-              {{ item.label }}
-              <span v-if="item.appendIcon"><font-awesome-icon :icon="item.appendIcon" size="xl" /></span>
-            </div>
+        <AppSection title="Interests" class="bio-interests">
+          <div class="interest-wrap">
+            <ul class="interest-grid">
+              <li v-for="item in INTERESTS" :key="item.label" class="interest-tile">
+                <span class="interest-icons" aria-hidden="true">
+                  <font-awesome-icon :icon="item.prependIcon" size="xl" />
+                  <font-awesome-icon v-if="item.appendIcon" :icon="item.appendIcon" size="xl" />
+                </span>
+                <span class="interest-label">{{ item.label }}</span>
+              </li>
+            </ul>
+          </div>
+        </AppSection>
+
+        <AppSection title="Currently" class="bio-currently">
+          <div class="currently-list">
+            <DetailRow v-for="item in CURRENTLY" :key="item.label" :label="item.label" :value="item.value" />
           </div>
         </AppSection>
 
@@ -92,7 +102,18 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
 
 <style scoped>
 .about-body {
+  /* Sticker size lives here (not on .bio-stickers) so the title spacing below
+     can follow it. Scales smoothly with the viewport (60px on phones up to
+     108px on wide desktop) instead of stepping at breakpoints. */
+  --sticker-size: clamp(60px, 8vw, 108px);
   width: 100%;
+}
+
+/* The top corner stickers poke ~18% of their size above the box, so give the
+   title enough room below it that they never touch it (or its 4px shadow):
+   leaves a small ~8px gap at every width. */
+.about-body .about-title {
+  margin-bottom: calc(var(--sticker-size) * 0.2 + 10px);
 }
 
 .bio-container {
@@ -104,11 +125,24 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   align-content: center;
 }
 
+/* Wider than the global .col (250px) so the square photo matches the height of
+   the Basics section beside it (~275px). */
+.bio-img {
+  --portrait-shadow: 4px;
+  flex-basis: 275px;
+}
+
 .bio-portrait {
-  width: 100%;
+  /* Block, not inline, so there's no descender gap under the image. */
+  display: block;
+  box-sizing: border-box;
+  /* Shrink by the shadow offset and reserve that space in the column, so the
+     photo *plus* its shadow ends flush with the Basics section beside it. */
+  width: calc(100% - var(--portrait-shadow));
+  margin: 0 var(--portrait-shadow) var(--portrait-shadow) 0;
   object-fit: cover;
   flex-grow: 1;
-  box-shadow: 4px 4px var(--primary-shade-dark);
+  box-shadow: var(--portrait-shadow) var(--portrait-shadow) var(--primary-shade-dark);
 }
 
 .resume-btn {
@@ -133,6 +167,23 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   }
 }
 
+/* "I'm Lauren" is the only dark box. With a fixed source order no two-tone
+   pattern alternates at every width (a desktop checkerboard puts two dark boxes
+   side by side at tablet widths), so one dark accent box avoids clashes
+   everywhere. Visual order always matches source order (no CSS `order` swaps),
+   so nothing jumps around on resize and reading order is consistent.
+   Desktop: Interests and Currently share the second row (Interests a bit wider
+   so its 2x2 tile labels have room), with the resume bar full-width below. */
+@media (min-width: 1150px) {
+  .bio-interests {
+    flex: 3 1 0;
+  }
+
+  .bio-currently {
+    flex: 2 1 0;
+  }
+}
+
 /* ---- Decorative stickers stuck around the bio box ---- */
 .bio-container {
   position: relative;
@@ -142,10 +193,9 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
    hang over them. It ignores the pointer so it never blocks the content below;
    the stickers themselves opt back in for their hover wiggle. */
 .bio-stickers {
-  --sticker-size: 108px;
-  /* How far stickers hang past the box: further sideways (there's page margin
+  /* --sticker-size is set on .about-body. How far stickers hang past the box: further sideways (there's page margin
      there) than vertically (the page header sits just above the box). */
-  --overhang-x: calc(var(--sticker-size) * -0.5);
+  --overhang-x: calc(var(--sticker-size) * -0.55);
   --overhang-y: calc(var(--sticker-size) * -0.22);
   position: absolute;
   inset: 0;
@@ -170,15 +220,18 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   right: var(--overhang-x);
 }
 
-/* HTML (orange) sits on the right so it isn't beside the orange Figma star. */
+/* Side stickers land beside different content as the box height changes per
+   breakpoint, so they hang mostly outside (70%) and only cover the panel's
+   border/padding, never section headings or text.
+   HTML (orange) sits on the right so it isn't beside the orange Figma star. */
 .accent-sticker--html {
   top: 38%;
-  right: calc(var(--overhang-x) * 1.1);
+  right: calc(var(--sticker-size) * -0.7);
 }
 
 .accent-sticker--csharp {
-  top: 52%;
-  left: calc(var(--overhang-x) * 1.1);
+  top: 60%;
+  left: calc(var(--sticker-size) * -0.7);
 }
 
 .accent-sticker--figma {
@@ -186,35 +239,68 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
   left: 12%;
 }
 
-/* Tablet: less margin around the box, so shrink the stickers. */
-@media (max-width: 1080px) {
-  .bio-stickers {
-    --sticker-size: 84px;
-  }
+/* Basics rows: exact edge inset, any extra height goes between rows. */
+.bio-basics {
+  --app-section-justify: space-between;
 }
 
-/* Phone: very little side margin, so stickers shrink and hang a bit further
-   out so the side ones mostly cover the panel's padding, not its content. */
-@media (max-width: 756px) {
-  .bio-stickers {
-    --sticker-size: 60px;
-    --overhang-x: calc(var(--sticker-size) * -0.6);
-  }
-}
-
-.interest-item {
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-.interest-pill {
-  background-color: var(--accent-shade-light);
-  padding: 4px 12px;
-  border-radius: 16px;
+/* Currently: a single column of pills; extra height goes between rows. */
+.currently-list {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Interests: a 2x2 grid of tiles (icons above label) instead of full-width
+   pills, two rows at every width. The wrap fills the section's height so tiles
+   keep the same 10px inset as the sides when the section is stretched to match
+   its neighbor. */
+.interest-wrap {
+  /* Tile content below is sized from this box's width (cqi units). */
+  container-type: inline-size;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.interest-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interest-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.4cqi, 8px);
+  padding: 10px 8px;
+  background-color: var(--section-raised);
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* Icons and labels grow smoothly with the Interests box width (phone sizes up
+   to ~34px icons / 18px labels on wide layouts) rather than jumping at a
+   breakpoint. */
+.interest-icons {
+  display: flex;
+  gap: clamp(10px, 2.4cqi, 14px);
+  font-size: clamp(1rem, 3.8cqi, 1.4rem);
+  color: var(--section-icon);
+}
+
+.interest-label {
+  font-size: clamp(0.9rem, 3cqi, 1.125rem);
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .bio-typing {
@@ -231,7 +317,7 @@ const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: s
 }
 
 .descriptors {
-  color: var(--primary-shade);
+  color: var(--section-highlight);
 }
 
 .message-text {

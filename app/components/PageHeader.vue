@@ -8,6 +8,8 @@
 
 <style scoped>
 .page-header {
+  /* Include the border in the width so the bar lines up with the content edges. */
+  box-sizing: border-box;
   width: 100%;
   background-color: var(--success-shade);
   text-align: center;

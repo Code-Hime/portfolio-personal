@@ -8,7 +8,7 @@ describe('DetailRow', () => {
       props: { label: 'Located', value: 'Dallas, TX' },
     })
 
-    expect(wrapper.get('.label').text()).toBe('Located:')
+    expect(wrapper.get('.label').text()).toBe('Located')
     expect(wrapper.get('.value').text()).toBe('Dallas, TX')
   })
 
@@ -19,7 +19,7 @@ describe('DetailRow', () => {
 
     await wrapper.setProps({ label: 'Pup', value: 'Mako' })
 
-    expect(wrapper.get('.label').text()).toBe('Pup:')
+    expect(wrapper.get('.label').text()).toBe('Pup')
     expect(wrapper.get('.value').text()).toBe('Mako')
   })
 })

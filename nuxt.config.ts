@@ -19,20 +19,25 @@ export default defineNuxtConfig({
   // App configuration
   app: {
     head: {
-      title: 'Lauren Doss - Portfolio',
+      title: 'Lauren Doss | Portfolio',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Lauren Doss - Full Stack Developer & Designer Portfolio' },
         { name: 'keywords', content: 'developer, designer, portfolio, vue, nuxt, typescript' },
         { name: 'author', content: 'Lauren Doss' },
-        { property: 'og:title', content: 'Lauren Doss - Portfolio' },
+        { property: 'og:title', content: 'Lauren Doss | Portfolio' },
         { property: 'og:description', content: 'Full Stack Developer & Designer Portfolio' },
         { property: 'og:type', content: 'website' },
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        // Lime </> on dark purple. The SVG is the main icon (sharp at any size);
+        // the .ico (16/32/48px, rendered from the SVG) is a fallback for older
+        // browsers, and the 180px PNG is the iOS home-screen icon.
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32 48x48', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
       ],
     },
   },

@@ -28,7 +28,6 @@ import { faStar as faStarRegular } from '@fortawesome/free-regular-svg-icons'
 import {
   faDAndD,
   faDAndDBeyond,
-  faSpotify,
   faLinkedin,
   faGithub,
   faTwitter,
@@ -57,7 +56,6 @@ library.add(
   faHammer, 
   faDiceD20, 
   faDAndDBeyond, 
-  faSpotify, 
   faLinkedin, 
   faGithub, 
   faTwitter, 

@@ -28,12 +28,22 @@
   /* Danger */
   --danger-shade: oklch(60.24% 0.2146 23.1);
 
+  /* Dark surfaces (AppSection tone="dark") */
+  --surface-dark: oklch(22% 0.12 301.71);
+  --surface-dark-raised: oklch(32% 0.14 301.71);
+
   /* Info */
   --info-shade: oklch(57.6% 0.1549 248.12);
+
+  /* Page content width, shared by the header and page sections so their
+     edges line up at every screen size. */
+  --content-width: 80vw;
+  --content-max-width: 1080px;
 
   /* Font Families */
   --font-regular: 'Ellograph Regular', monospace;
   --font-bold: 'Ellograph Bold', monospace;
+  --font-extra-bold: 'Ellograph Extra Bold', monospace;
   --font-demi-bold: 'Ellograph Demi Bold', monospace;
   --font-light: 'Ellograph Light', monospace;
   --font-thin: 'Ellograph Thin', monospace;
@@ -87,8 +97,8 @@ section {
   margin-top: 2rem;
   align-items: center;
   justify-items: center;
-  max-width: 1080px;
-  width: 80vw;
+  max-width: var(--content-max-width);
+  width: var(--content-width);
 }
 
 h1 {

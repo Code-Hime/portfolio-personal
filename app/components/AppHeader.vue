@@ -35,14 +35,18 @@ function closeSidebarPanel() {
   gap: 2em;
   font-family: var(--font-thin);
   font-size: 1.4rem;
-  justify-content: space-around;
+  /* Same width as the page content (see main.css), centered, with the logo and
+     last link on its edges so the header lines up with the content below. */
+  justify-content: space-between;
+  width: var(--content-width);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
   text-transform: uppercase;
-  margin-right: 1rem;
-  margin-left: 1rem;
 }
 
 .logo {
   position: relative;
+  white-space: nowrap;
   text-decoration: none;
   color: var(--primary-text-shade);
 }
@@ -62,6 +66,10 @@ function closeSidebarPanel() {
 }
 
 @media (max-width: 756px) {
+  .nav-group {
+    gap: 1rem;
+  }
+
   .nav-logo {
     font-size: 1.8rem;
     align-self: center;
