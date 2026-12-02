@@ -51,17 +51,18 @@ const computedColor = computed(() => colors[props.color] || props.color)
 </template>
 
 <style scoped>
+/* Size is driven by --sticker-size so parents can scale stickers (e.g. per breakpoint). */
 .sticker {
   position: relative;
-  width: 120px;
-  height: 120px;
+  width: var(--sticker-size, 120px);
+  height: var(--sticker-size, 120px);
   filter: drop-shadow(5px 5px 0 var(--neutral-shade));
   transform: rotate(var(--tilt));
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 .wrap-star {
-  width: 138px;
-  height: 138px;
+  width: calc(var(--sticker-size, 120px) * 1.15);
+  height: calc(var(--sticker-size, 120px) * 1.15);
 }
 
 .sticker:hover {
@@ -94,7 +95,10 @@ const computedColor = computed(() => colors[props.color] || props.color)
   text-shadow: 1px 1px 0 rgba(0,0,0,0.45);
   pointer-events: none;
 }
-.content-star { inset: 22% 18% 28%; }
+/* Content boxes are centered on each shape's visual center (the middle of the
+   largest circle that fits inside it), not its bounding box. A heart's mass sits
+   low because of the top notch, so its content is pushed down. */
+.content-star { inset: 26% 18% 23%; }
 .content-burst { inset: 14%; }
-.content-heart { inset: 12% 8% 22%; }
+.content-heart { inset: 30% 20% 20%; }
 </style>

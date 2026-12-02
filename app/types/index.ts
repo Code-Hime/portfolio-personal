@@ -21,13 +21,6 @@ export interface NavLink {
 
 export type StickerShape = 'heart' | 'star' | 'burst' | 'hexagon' | 'squircle' | 'circle'
 
-export interface Skill {
-  name: string
-  icon: string
-  level: number
-  category: 'frontend' | 'backend' | 'design' | 'tools'
-}
-
 export interface Profile {
   name: string
   title: string

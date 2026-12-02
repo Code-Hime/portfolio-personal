@@ -1,4 +1,4 @@
-import type { Interest, NavLink, Profile, Project, Skill } from '~/types'
+import type { Interest, NavLink, Profile, Project } from '~/types'
 
 export const PROFILE: Profile = {
   name: 'Lauren Doss',
@@ -19,14 +19,6 @@ export const SOCIAL_LINKS = {
   steam: 'https://steamcommunity.com/id/pinkrangerhime/',
   spotify: 'https://open.spotify.com/user/ieatbrainz?si=af0b87f0700849e9',
 } as const
-
-export const SKILLS: readonly Skill[] = [
-  { name: 'Vue', icon: 'fa-brands fa-vuejs', level: 90, category: 'frontend' },
-  { name: 'TS', icon: 'ts-mark', level: 90, category: 'frontend' },
-  { name: 'HTML+CSS', icon: 'fa-brands fa-html5', level: 80, category: 'frontend' },
-  { name: 'C#', icon: 'fa-solid fa-code', level: 90, category: 'backend' },
-  { name: 'Figma', icon: 'fa-brands fa-figma', level: 50, category: 'design' },
-]
 
 export const NAV_LINKS: readonly NavLink[] = [
   { to: '/about', label: 'About' },

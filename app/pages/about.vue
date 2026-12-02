@@ -8,13 +8,16 @@ useSeoMeta({
 })
 const ResumePdf = '/DossLauren_Resume.pdf'
 
-const STICKER_DISPLAY: Record<string, { shape: StickerShape, color: string, hideLabel?: boolean }> = {
-  Vue: { shape: 'heart', color: '#41B883', hideLabel: true },
-  TS: { shape: 'star', color: '#3178C6', hideLabel: true },
-  'HTML+CSS': { shape: 'burst', color: '#E34F26' },
-  'C#': { shape: 'hexagon', color: '#9B4F96' },
-  Figma: { shape: 'squircle', color: '#F24E1E' },
-}
+// Decorative stickers slapped around the bio box. `id` maps to a position class
+// (.accent-sticker--<id>) in the styles below.
+// iconScale enlarges an icon to fill roomier shapes (the heart).
+const ACCENT_STICKERS: { id: string, shape: StickerShape, color: string, icon: string, tilt: number, iconScale?: number }[] = [
+  { id: 'vue', shape: 'heart', color: '#41B883', icon: 'fa-brands fa-vuejs', tilt: -14, iconScale: 1.3 },
+  { id: 'ts', shape: 'burst', color: '#3178C6', icon: 'ts-mark', tilt: 12 },
+  { id: 'html', shape: 'squircle', color: '#E34F26', icon: 'fa-brands fa-html5', tilt: 9 },
+  { id: 'csharp', shape: 'hexagon', color: '#9B4F96', icon: 'fa-solid fa-code', tilt: -8 },
+  { id: 'figma', shape: 'star', color: '#F24E1E', icon: 'fa-brands fa-figma', tilt: 7 },
+]
 </script>
 
 <template>
@@ -35,34 +38,6 @@ const STICKER_DISPLAY: Record<string, { shape: StickerShape, color: string, hide
           <DetailRow label="Pup's Name" :value="PROFILE.pet" />
         </AppSection>
 
-        <!-- <AppSection title="Skills" class="bio-skills">
-          <div class="sticker-row">
-            <AppSticker
-              v-for="(s, i) in SKILLS"
-              :key="s.name"
-              :shape="STICKER_DISPLAY[s.name]!.shape"
-              :color="STICKER_DISPLAY[s.name]!.color"
-              :tilt="(i % 2 ? 1 : -1) * (3 + i)"
-            >
-              <TsMark v-if="s.icon === 'ts-mark'" :icon="s.icon" />
-              <font-awesome-icon v-else :icon="s.icon" size="2x" />
-              <span v-if="!STICKER_DISPLAY[s.name]?.hideLabel" class="sticker-label">{{ s.name }}</span>
-            </AppSticker>
-          </div>
-        </AppSection> -->
-
-        <div class="sticker-col">
-          <AppSticker
-            class="sticker__vue"
-            shape="heart"
-            :color="STICKER_DISPLAY['Vue']!.color"
-          />
-          <AppSticker
-            class="sticker__ts"
-            :shape="STICKER_DISPLAY['TS']!.shape"
-            :color="STICKER_DISPLAY['TS']!.color"
-          />
-        </div>
 
         <AppSection :show-header="false" class="bio-typing">
           <div class="message-text">I'm Lauren </div>
@@ -88,6 +63,21 @@ const STICKER_DISPLAY: Record<string, { shape: StickerShape, color: string, hide
               View Resume
             </AppButton>
           </a>
+        </div>
+
+        <div class="bio-stickers" aria-hidden="true">
+          <AppSticker
+            v-for="s in ACCENT_STICKERS"
+            :key="s.id"
+            :class="['accent-sticker', `accent-sticker--${s.id}`]"
+            :shape="s.shape"
+            :color="s.color"
+            :tilt="s.tilt"
+            :style="{ '--icon-scale': s.iconScale ?? 1 }"
+          >
+            <TsMark v-if="s.icon === 'ts-mark'" />
+            <font-awesome-icon v-else :icon="s.icon" size="2x" />
+          </AppSticker>
         </div>
       </Panel>
     </div>
@@ -143,21 +133,73 @@ const STICKER_DISPLAY: Record<string, { shape: StickerShape, color: string, hide
   }
 }
 
-.bio-skills {
-  flex-grow: 4;
+/* ---- Decorative stickers stuck around the bio box ---- */
+.bio-container {
+  position: relative;
 }
 
-.sticker-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  justify-content: center;
-  padding: 1rem 0;
+/* Overlay covering the panel; stickers are positioned against its edges and
+   hang over them. It ignores the pointer so it never blocks the content below;
+   the stickers themselves opt back in for their hover wiggle. */
+.bio-stickers {
+  --sticker-size: 108px;
+  /* How far stickers hang past the box: further sideways (there's page margin
+     there) than vertically (the page header sits just above the box). */
+  --overhang-x: calc(var(--sticker-size) * -0.5);
+  --overhang-y: calc(var(--sticker-size) * -0.22);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
 }
 
-.sticker-label {
-  font-family: var(--font-bold);
-  font-size: 0.9rem;
+.accent-sticker {
+  position: absolute;
+  pointer-events: auto;
+  /* Icons inside are sized in em (2x), so scale them with the sticker. */
+  font-size: calc(var(--sticker-size) * 0.17 * var(--icon-scale, 1));
+}
+
+.accent-sticker--vue {
+  top: var(--overhang-y);
+  left: var(--overhang-x);
+}
+
+.accent-sticker--ts {
+  top: var(--overhang-y);
+  right: var(--overhang-x);
+}
+
+/* HTML (orange) sits on the right so it isn't beside the orange Figma star. */
+.accent-sticker--html {
+  top: 38%;
+  right: calc(var(--overhang-x) * 1.1);
+}
+
+.accent-sticker--csharp {
+  top: 52%;
+  left: calc(var(--overhang-x) * 1.1);
+}
+
+.accent-sticker--figma {
+  bottom: calc(var(--sticker-size) * -0.45);
+  left: 12%;
+}
+
+/* Tablet: less margin around the box, so shrink the stickers. */
+@media (max-width: 1080px) {
+  .bio-stickers {
+    --sticker-size: 84px;
+  }
+}
+
+/* Phone: very little side margin, so stickers shrink and hang a bit further
+   out so the side ones mostly cover the panel's padding, not its content. */
+@media (max-width: 756px) {
+  .bio-stickers {
+    --sticker-size: 60px;
+    --overhang-x: calc(var(--sticker-size) * -0.6);
+  }
 }
 
 .interest-item {
