@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{O as e,P as t,X as n,j as r,q as i,t as a}from"#entry";import{t as o}from"./R3dysHPc.js";var s={},c={id:`nav`,class:`navbar`},l={class:`container-view`};function u(a,s){return i(),r(`div`,c,[t(o),e(`div`,l,[n(a.$slots,`default`)])])}var d=a(s,[[`render`,u]]);export{d as default};
